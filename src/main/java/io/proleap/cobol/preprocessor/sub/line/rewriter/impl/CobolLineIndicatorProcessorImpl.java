@@ -55,103 +55,103 @@ public class CobolLineIndicatorProcessorImpl implements CobolLineIndicatorProces
 		final CobolLine result;
 
 		switch (line.getType()) {
-		case DEBUG:
-			result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
-					conditionalRightTrimmedContentArea, line);
-			break;
-		case CONTINUATION:
-			if (conditionalRightTrimmedContentArea == null || conditionalRightTrimmedContentArea.isEmpty()) {
-				result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS, EMPTY_STRING, line);
-			}
-			/**
-			 * If a line, which is continued on the next line, ends in column 72 with a
-			 * quotation mark as the last character ...
-			 */
-			else if (line.getPredecessor() != null && (line.getPredecessor().getContentAreaOriginal().endsWith("\"")
-					|| line.getPredecessor().getContentAreaOriginal().endsWith("'"))) {
-				final String trimmedContentArea = trimLeadingWhitespace(conditionalRightTrimmedContentArea);
-
-				/**
-				 * ... the continuation line by specification has to start with two consecutive
-				 * quotation marks.
-				 */
-				if (trimmedContentArea.startsWith("\"") || trimmedContentArea.startsWith("'")) {
-					/**
-					 * We have to remove the first quotation mark of the continuation line, the 1
-					 * quotation mark from the continued line and the 2 quotations marks from the
-					 * continuation line become 2 successive quotation marks.
-					 */
-					result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
-							trimLeadingChar(trimmedContentArea), line);
+			case DEBUG:
+				result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
+						conditionalRightTrimmedContentArea, line);
+				break;
+			case CONTINUATION:
+				if (conditionalRightTrimmedContentArea == null || conditionalRightTrimmedContentArea.isEmpty()) {
+					result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS, EMPTY_STRING, line);
 				}
 				/**
-				 * However there are non-compliant parsers out there without the two consecutive
-				 * quotation marks in the continuation line ...
+				 * If a line, which is continued on the next line, ends in column 72 with a
+				 * quotation mark as the last character ...
+				 */
+				else if (line.getPredecessor() != null && (line.getPredecessor().getContentAreaOriginal().endsWith("\"")
+						|| line.getPredecessor().getContentAreaOriginal().endsWith("'"))) {
+					final String trimmedContentArea = trimLeadingWhitespace(conditionalRightTrimmedContentArea);
+
+					/**
+					 * ... the continuation line by specification has to start with two consecutive
+					 * quotation marks.
+					 */
+					if (trimmedContentArea.startsWith("\"") || trimmedContentArea.startsWith("'")) {
+						/**
+						 * We have to remove the first quotation mark of the continuation line, the 1
+						 * quotation mark from the continued line and the 2 quotations marks from the
+						 * continuation line become 2 successive quotation marks.
+						 */
+						result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
+								trimLeadingChar(trimmedContentArea), line);
+					}
+					/**
+					 * However there are non-compliant parsers out there without the two consecutive
+					 * quotation marks in the continuation line ...
+					 */
+					else {
+						/**
+						 * ... where we simply remove leading whitespace.
+						 */
+						result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
+								trimLeadingWhitespace(conditionalRightTrimmedContentArea), line);
+					}
+				}
+				/**
+				 * If we are ending with an open literal ...
+				 */
+				else if (line.getPredecessor() != null && isEndingWithOpenLiteral(line.getPredecessor())) {
+					final String trimmedContentArea = trimLeadingWhitespace(conditionalRightTrimmedContentArea);
+
+					/**
+					 * ... the continuation line might start with a single quotation mark. This
+					 * indicates, that the literal from the continued line stays open ...
+					 */
+					if (trimmedContentArea.startsWith("\"") || trimmedContentArea.startsWith("'")) {
+						/**
+						 * so we are removing the leading quotation mark to keep the literal open.
+						 */
+						result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
+								trimLeadingChar(trimmedContentArea), line);
+					} else {
+						result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
+								conditionalRightTrimmedContentArea, line);
+					}
+				}
+				/**
+				 * If we are ending with a closed literal and the continued line ends with a
+				 * quotation mark ...
+				 */
+				else if (line.getPredecessor() != null && (line.getPredecessor().getContentArea().endsWith("\"")
+						|| line.getPredecessor().getContentArea().endsWith("'"))) {
+					/**
+					 * ... prepend a whitespace to the continuation line
+					 */
+					result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
+							CobolPreprocessor.WS + trimLeadingWhitespace(conditionalRightTrimmedContentArea), line);
+				}
+				/**
+				 * As fallback ...
 				 */
 				else {
 					/**
-					 * ... where we simply remove leading whitespace.
+					 * ... trim leading whitespace.
 					 */
 					result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
 							trimLeadingWhitespace(conditionalRightTrimmedContentArea), line);
 				}
-			}
-			/**
-			 * If we are ending with an open literal ...
-			 */
-			else if (line.getPredecessor() != null && isEndingWithOpenLiteral(line.getPredecessor())) {
-				final String trimmedContentArea = trimLeadingWhitespace(conditionalRightTrimmedContentArea);
-
-				/**
-				 * ... the continuation line might start with a single quotation mark. This
-				 * indicates, that the literal from the continued line stays open ...
-				 */
-				if (trimmedContentArea.startsWith("\"") || trimmedContentArea.startsWith("'")) {
-					/**
-					 * so we are removing the leading quotation mark to keep the literal open.
-					 */
-					result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
-							trimLeadingChar(trimmedContentArea), line);
-				} else {
-					result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
-							conditionalRightTrimmedContentArea, line);
-				}
-			}
-			/**
-			 * If we are ending with a closed literal and the continued line ends with a
-			 * quotation mark ...
-			 */
-			else if (line.getPredecessor() != null && (line.getPredecessor().getContentArea().endsWith("\"")
-					|| line.getPredecessor().getContentArea().endsWith("'"))) {
-				/**
-				 * ... prepend a whitespace to the continuation line
-				 */
+				break;
+			case COMMENT:
+				result = CobolLine.copyCobolLineWithIndicatorAndContentArea(
+						CobolPreprocessor.COMMENT_TAG + CobolPreprocessor.WS, conditionalRightTrimmedContentArea, line);
+				break;
+			case COMPILER_DIRECTIVE:
+				result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS, EMPTY_STRING, line);
+				break;
+			case NORMAL:
+			default:
 				result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
-						CobolPreprocessor.WS + trimLeadingWhitespace(conditionalRightTrimmedContentArea), line);
-			}
-			/**
-			 * As fallback ...
-			 */
-			else {
-				/**
-				 * ... trim leading whitespace.
-				 */
-				result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
-						trimLeadingWhitespace(conditionalRightTrimmedContentArea), line);
-			}
-			break;
-		case COMMENT:
-			result = CobolLine.copyCobolLineWithIndicatorAndContentArea(
-					CobolPreprocessor.COMMENT_TAG + CobolPreprocessor.WS, conditionalRightTrimmedContentArea, line);
-			break;
-		case COMPILER_DIRECTIVE:
-			result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS, EMPTY_STRING, line);
-			break;
-		case NORMAL:
-		default:
-			result = CobolLine.copyCobolLineWithIndicatorAndContentArea(CobolPreprocessor.WS,
-					conditionalRightTrimmedContentArea, line);
-			break;
+						conditionalRightTrimmedContentArea, line);
+				break;
 		}
 
 		return result;

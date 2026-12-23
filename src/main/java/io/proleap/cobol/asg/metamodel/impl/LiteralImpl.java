@@ -70,20 +70,20 @@ public class LiteralImpl extends CobolDivisionElementImpl implements Literal {
 		final Object result;
 
 		switch (literalType) {
-		case NON_NUMERIC:
-			result = nonNumericLiteral;
-			break;
-		case NUMERIC:
-			result = numericLiteral.getValue();
-			break;
-		case BOOLEAN:
-			result = booleanLiteral.getValue();
-			break;
-		case FIGURATIVE_CONSTANT:
-			result = figurativeConstant;
-			break;
-		default:
-			result = null;
+			case NON_NUMERIC:
+				result = nonNumericLiteral;
+				break;
+			case NUMERIC:
+				result = numericLiteral.getValue();
+				break;
+			case BOOLEAN:
+				result = booleanLiteral.getValue();
+				break;
+			case FIGURATIVE_CONSTANT:
+				result = figurativeConstant;
+				break;
+			default:
+				result = null;
 		}
 
 		return result;

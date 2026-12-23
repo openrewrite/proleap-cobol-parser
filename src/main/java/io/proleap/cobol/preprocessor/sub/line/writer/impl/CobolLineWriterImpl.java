@@ -19,6 +19,7 @@ import io.proleap.cobol.preprocessor.sub.line.writer.CobolLineWriter;
 public class CobolLineWriterImpl implements CobolLineWriter {
 
 	public static final String LINE_START = "__LINESTART__ ";
+
 	@Override
 	public String serialize(final List<CobolLine> lines) {
 		final StringBuffer sb = new StringBuffer();
