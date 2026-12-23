@@ -161,17 +161,17 @@ public class TestGenerator {
 		final CobolSourceFormatEnum result;
 
 		switch (parentDirectoryName) {
-		case "fixed":
-			result = CobolSourceFormatEnum.FIXED;
-			break;
-		case "tandem":
-			result = CobolSourceFormatEnum.TANDEM;
-			break;
-		case "variable":
-			result = CobolSourceFormatEnum.VARIABLE;
-			break;
-		default:
-			result = CobolSourceFormatEnum.FIXED;
+			case "fixed":
+				result = CobolSourceFormatEnum.FIXED;
+				break;
+			case "tandem":
+				result = CobolSourceFormatEnum.TANDEM;
+				break;
+			case "variable":
+				result = CobolSourceFormatEnum.VARIABLE;
+				break;
+			default:
+				result = CobolSourceFormatEnum.FIXED;
 		}
 
 		return result;

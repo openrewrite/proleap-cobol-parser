@@ -28,24 +28,24 @@ public class CobolLineReaderImpl implements CobolLineReader {
 		final CobolLineTypeEnum result;
 
 		switch (indicatorArea) {
-		case CobolPreprocessor.CHAR_D:
-		case CobolPreprocessor.CHAR_D_:
-			result = CobolLineTypeEnum.DEBUG;
-			break;
-		case CobolPreprocessor.CHAR_MINUS:
-			result = CobolLineTypeEnum.CONTINUATION;
-			break;
-		case CobolPreprocessor.CHAR_ASTERISK:
-		case CobolPreprocessor.CHAR_SLASH:
-			result = CobolLineTypeEnum.COMMENT;
-			break;
-		case CobolPreprocessor.CHAR_DOLLAR_SIGN:
-			result = CobolLineTypeEnum.COMPILER_DIRECTIVE;
-			break;
-		case CobolPreprocessor.WS:
-		default:
-			result = CobolLineTypeEnum.NORMAL;
-			break;
+			case CobolPreprocessor.CHAR_D:
+			case CobolPreprocessor.CHAR_D_:
+				result = CobolLineTypeEnum.DEBUG;
+				break;
+			case CobolPreprocessor.CHAR_MINUS:
+				result = CobolLineTypeEnum.CONTINUATION;
+				break;
+			case CobolPreprocessor.CHAR_ASTERISK:
+			case CobolPreprocessor.CHAR_SLASH:
+				result = CobolLineTypeEnum.COMMENT;
+				break;
+			case CobolPreprocessor.CHAR_DOLLAR_SIGN:
+				result = CobolLineTypeEnum.COMPILER_DIRECTIVE;
+				break;
+			case CobolPreprocessor.WS:
+			default:
+				result = CobolLineTypeEnum.NORMAL;
+				break;
 		}
 
 		return result;
@@ -63,18 +63,18 @@ public class CobolLineReaderImpl implements CobolLineReader {
 			final String formatDescription;
 
 			switch (format) {
-			case FIXED:
-				formatDescription = "Columns 1-6 sequence number, column 7 indicator area, columns 8-72 for areas A and B";
-				break;
-			case TANDEM:
-				formatDescription = "Column 1 indicator area, columns 2 and all following for areas A and B";
-				break;
-			case VARIABLE:
-				formatDescription = "Columns 1-6 sequence number, column 7 indicator area, columns 8 and all following for areas A and B";
-				break;
-			default:
-				formatDescription = "";
-				break;
+				case FIXED:
+					formatDescription = "Columns 1-6 sequence number, column 7 indicator area, columns 8-72 for areas A and B";
+					break;
+				case TANDEM:
+					formatDescription = "Column 1 indicator area, columns 2 and all following for areas A and B";
+					break;
+				case VARIABLE:
+					formatDescription = "Columns 1-6 sequence number, column 7 indicator area, columns 8 and all following for areas A and B";
+					break;
+				default:
+					formatDescription = "";
+					break;
 			}
 
 			final String message = "Is " + params.getFormat() + " the correct line format (" + formatDescription
